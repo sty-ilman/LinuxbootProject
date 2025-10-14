@@ -2,9 +2,9 @@
     let {right=true, color="#B0A13C", color2="#EDE4AE", color3="#B7AE8F"} = $props()
 </script>
 
-<main class={`flex justify-center items-center ${right ? "right-0" : "left-0"} w-1/2 h-screen absolute overflow-hidden`} >
+<main class={`flex justify-center items-center ${right ? "right-0" : "left-0"} w-1/2 h-screen fixed overflow-hidden`} >
 
-    <svg class={`absolute h-11/12 w-auto opacity-5 ${right ? "right-0" : "left-0 rotate-180"}`} viewBox="0 0 1024 1440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class={`absolute h-11/12 w-auto opacity-10 ${right ? "right-0" : "left-0 rotate-180"}`} viewBox="0 0 1024 1440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g clip-path="url(#clip0_4_3)">
             <path d="M688.999 788.5H739.499H789.999M1024 788.5H1008H963.999M789.999 788.5L708.499 718.5H555.499L507.499 764H252.999M789.999 788.5H835.499H919.999M919.999 788.5H963.999M919.999 788.5L835.499 874.5H608.499M963.999 788.5L660.499 673H439.999L394.499 729H252.999" stroke={color} stroke-width="4"/>
             <path d="M1037 1338H919L884 1362.5H824.5" stroke={color} stroke-width="4"/>
@@ -274,7 +274,7 @@
         </defs>
     </svg>
 
-    <svg class={`absolute h-11/12 w-auto opacity-20 my-clip animate-moveClipRight ${right ? "right-0" : "left-0 rotate-180"}`} viewBox="0 0 1024 1440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class={`absolute h-11/12 w-auto opacity-40 my-clip animate-moveClipRight ${right ? "right-0" : "left-0 rotate-180"}`} viewBox="0 0 1024 1440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g clip-path="url(#clip0_4_3)">
             <path d="M688.999 788.5H739.499H789.999M1024 788.5H1008H963.999M789.999 788.5L708.499 718.5H555.499L507.499 764H252.999M789.999 788.5H835.499H919.999M919.999 788.5H963.999M919.999 788.5L835.499 874.5H608.499M963.999 788.5L660.499 673H439.999L394.499 729H252.999" stroke={color} stroke-width="4"/>
             <path d="M1037 1338H919L884 1362.5H824.5" stroke={color} stroke-width="4"/>

@@ -1,17 +1,16 @@
 <script>
-    import BeforeClick from "./lib/components/backgrounds/BeforeClick.svelte";
+    import routes from "./lib/scripts/routes.js"
+    import Router from "svelte-spa-router"
+
+
+
 </script>
 
-<main>
-    <BeforeClick/>
+<main class="flex justify-center items-center w-full h-full">
+    <Router {routes}/>
+
 </main>
 
 <style>
-    main{
-        width: 100%;
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+    
 </style>
