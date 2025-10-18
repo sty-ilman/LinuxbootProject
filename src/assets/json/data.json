@@ -1,0 +1,118 @@
+[
+    {
+        "id": 0,
+        "title": "Cold metal",
+        "content": [
+            "As the machine is plugged to an <b>AC</b>, there is always a conversion to a <b>DC</b> on rail <b class='text-red-400'>+5VSB</b>, this standby current is used keep some parts semi awake just so they can start properly at any moment the user want to turn the machine on."
+        ] 
+    },
+    
+    {
+        "id": 1,
+        "title": "Cold metal",
+        "content": [
+            "the current powers some small chips : the motherboard power management controller (EC) (a tiny micro-controller always running), BIOS/UEFI flash chip , powered but idle (sleepy), USB ports, network card"
+        ]
+    },
+
+    {
+        "id": 2,
+        "title": "Power-on Sequence",
+        "content": [
+            "As the machine is plugged to an AC, there is always a conversion to a DC on rail +5VSB, this standby current is used to keep some parts semi awake just so they can start properly at any moment the user want to turn the machine on."
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Power-on Sequence",
+        "content": [
+            "the current powers some small chips :",
+            "the motherboard power management controller (EC) (a tiny micro-controller always running),",
+            "BIOS/UEFI flash chip,",
+            "powered but idle (sleepy),",
+            "USB ports,",
+            "network card"
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Power-on Sequence",
+        "content": [
+            "the start button is a switch that is connected to the EC and since it has been clicked the motherboard power management controller or the EC catch up this press and sends a digital signal PS_ON# to the PSU (power supply unit)"
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Power-on Sequence",
+        "content": [
+            "the PSU begins to generate full rails :",
+            "+12V : fans , drivers , VRMs for CPU/GPU <br/> +5V : logic circuits , RAM modules, USB <br/> +3.3V : motherboard chipset , PCIe , strage logic"
+        ]
+    },
+    {
+        "id": 6,
+        "title": "Power-on Sequence",
+        "content": [
+            "the Power management ICs and VRMs step down voltages for components", 
+            "CPU cores (~1V). <br/> RAM (~1.2V–1.5V). <br/> Chipset (~1V). <br/> The sequencing logic ensures correct power-up order."
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Power-on Sequence",
+        "content": [
+            "Once power is good, the CPU is released from <b class='text-red-400'>reset</b>, which is the state it stays in until the power is stable enough to start execution.",
+            "as a first thing to do it always executes a predefined address <b class='text-red-400'> the reset vector </b> ; which is mapped to the BIOS/UEFI firmware stored in the flash chip"
+        ]
+    },
+    {
+        "id": 8,
+        "title": "BIOS/UEFI",
+        "content": [
+            ""
+        ]
+    },
+    {
+        "id": 9,
+        "title": "BIOS/UEFI",
+        "content": [
+            ""
+        ]
+    },
+    {
+        "id": 10,
+        "title": "BIOS/UEFI",
+        "content": [
+            ""
+        ]
+    },
+    {
+        "id": 11,
+        "title": "BIOS/UEFI",
+        "content": [
+            ""
+        ]
+    },
+    {
+        "id": 12,
+        "title": "BIOS/UEFI",
+        "content": [
+            ""
+        ]
+    },
+    {
+        "id": 13,
+        "title": "BIOS/UEFI",
+        "content": [
+            ""
+        ]
+    },
+    {
+        "id": 14,
+        "title": "BIOS/UEFI",
+        "content": [
+            ""
+        ]
+    }
+    
+]

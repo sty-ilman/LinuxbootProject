@@ -1,46 +1,22 @@
 <script>
-    import { fade, fly } from "svelte/transition";
-
-    let {color=""} = $props()
-
-    let expand = $state(false)
-    const changeSize = () => {
-        expand = !expand
-    }
+    let { data, color, step} = $props()
 
 </script>
 
 
-<button  class={`relative cursor-pointer transition-all duration-500 h-6/8
-                flex justify-center items-center
-                rounded-2xl border-off border-2 px-4
+<div  class={`relative cursor-pointer transition-all duration-500 w-full h-6/8
+                flex justify-center items-center overflow-hidden
+                rounded-2xl ${color} border-2 px-4
                 animate-wgrow
                 text-white`}
     >
-    <p class="text-white h-7/8 overflow-y-scroll">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, repellat.
-    </p>
-</button>
+    <div class="text-white h-7/8 overflow-y-scroll flex flex-col gap-4 justify-start">
+        <p class="text-3xl font-bold pb-8">
+            {data.title} ({step})
+        </p>
+        {#each data.content as c}        
+            <p> {@html c} </p>
+        {/each}
+
+    </div>
+</div>
