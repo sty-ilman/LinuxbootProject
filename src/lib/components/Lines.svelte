@@ -1,8 +1,10 @@
 <script>
+    import { fade } from "svelte/transition";
+
     let {right=true, color="#B0A13C", color2="#EDE4AE", color3="#B7AE8F"} = $props()
 </script>
 
-<main class={`flex justify-center items-center ${right ? "right-0" : "left-0"} w-1/2 h-screen fixed overflow-hidden`} >
+<main in:fade  class={`flex justify-center items-center ${right ? "right-0" : "left-0"} w-1/2 h-screen fixed overflow-hidden`} >
 
     <svg class={`absolute h-11/12 w-auto opacity-10 ${right ? "right-0" : "left-0 rotate-180"}`} viewBox="0 0 1024 1440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g clip-path="url(#clip0_4_3)">
