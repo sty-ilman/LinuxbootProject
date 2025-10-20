@@ -149,4 +149,7 @@
     .arrow-button{
         @apply text-white w-12 h-12 rounded-full flex justify-center items-center transition duration-300 hover:scale-130 active:scale-50
     }
+    .code{
+        @apply bg-[#4141413a] rounded-sm text-red-400 text-sm px-1
+    }
 }

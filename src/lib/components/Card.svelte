@@ -1,7 +1,7 @@
 <script>
     import { Loader } from "@lucide/svelte";
 
-    let {position="", title="", subtitle="", Icon, color="amber-400"} = $props()
+    let {position="", title="", subtitle="", Icon, color="amber-400", startingPoint=0} = $props()
 
 
     let expend = $state(false);
@@ -12,7 +12,7 @@
 
     const explode = (event) => {
         expend = true
-        setTimeout(() => {window.location.href = "#/bootloader"}, 1000)
+        setTimeout(() => {window.location.href = "#/bootloader/"+startingPoint}, 1000)
     }
 </script>
 

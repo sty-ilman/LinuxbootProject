@@ -1,10 +1,13 @@
 <script>
     import { ArrowBigLeftDash } from "@lucide/svelte";
     import { ArrowBigRightDash } from "@lucide/svelte";
+    import { Dot } from "@lucide/svelte";
     import Lines from "../Lines.svelte";
     import Node from "../Node.svelte";
 
     import data from "../../../assets/json/data.json"
+
+    let id = $state(window.location.toString().split("/").pop());
 
     const borderColors = [
         "border-off", "border-on", "border-uefi", "border-bootloader", "border-kernel", "border-init"
@@ -21,7 +24,7 @@
     let colorStep = $state(0)
 
     let vanish = $state(false)    
-    let node = $state(0)
+    let node = $state(Number(id))
     let nodesTotal = data.length
 
     
@@ -38,14 +41,20 @@
         setTimeout(()=>{ vanish = !vanish }, 150)
     }
 
+    const updateCurrentNode = (element) => {
+        node = element
+    }
+
+    const arr = Array.from({ length: nodesTotal }, (_, i) => i);
+
     const getColorStep = (node) => {
-        if (node > 12)
+        if (node > 16)
             return 5
-        else if (node > 9)
+        else if (node > 15)
             return 4
-        else if (node > 8)
+        else if (node > 10)
             return 3
-        else if (node > 7)
+        else if (node > 4)
             return 2
         else if (node > 1 )
             return 1
@@ -62,6 +71,13 @@
 <main class="my-main">
     <Lines stroke={strokeColors[colorStep]} fill={fillColors[colorStep]} />
     <Lines stroke={strokeColors[colorStep]} fill={fillColors[colorStep]} right={false}/>
+
+    <div class={` opacity-10 fixed ${bgColors[colorStep]} w-7/8 h-0.25 top-10 flex justify-around items-center z-5`}>
+        {#each arr as element (element)}
+            <button onclick={()=>{blink(); updateCurrentNode(element);}} class={`flex justify-center items-center cursor-pointer ${bgColors[colorStep]} rounded-full ${element === node ? "w-6 h-6": "w-4 h-4"} transition-all duration-300`}><Dot/></button>
+        {/each}
+
+    </div>
 
     <div  class="w-full h-screen z-1 grid grid-cols-3 place-items-center">
         <button onclick={()=> {blink(); decrementNode();}} class={`arrow-button ${bgColors[colorStep]}`}> <ArrowBigLeftDash/> </button>
