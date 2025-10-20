@@ -48,7 +48,7 @@
     const arr = Array.from({ length: nodesTotal }, (_, i) => i);
 
     const getColorStep = (node) => {
-        if (node > 16)
+        if (node > 30)
             return 5
         else if (node > 15)
             return 4

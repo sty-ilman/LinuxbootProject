@@ -1,6 +1,16 @@
 <script>
     let { data, color, step} = $props()
 
+    const parseText = (str) => {
+        if (!str) return "";
+
+        str = str.replace(/\*\*(.+?)\*\*/g, "<b class='text-bold'>$1</b>");
+        str = str.replace(/`(.+?)`/g, "<span class='code'>$1</span>");
+
+        return str;
+    }
+
+
 </script>
 
 
@@ -23,20 +33,19 @@
 {#snippet getContent(data)}
     <div>
         {#each data.blocks as b}        
-            {#if b.type === "span"}
-                <span>{b.content}</span>
+            {#if b.type === "p"}
+                <p>{@html parseText(b.content)}</p>
             {:else if b.type === "list"}
                 <ul class="list-disc list-outside pl-6">
                     {#each b.content as c}
-                        <li>{@html c}</li>
+                        <li>{@html parseText(c)}</li>
                     {/each}
                 </ul>
-            {:else if b.type === "bold"}
-                <b class="text-red-400">{b.content}</b>
-            {:else if b.type === "code"}
-                <span class="code">{b.content}</span>
-            {:else if b.type === "newline"}
-                <br> <br> <span>{b.content}</span>
+            {:else if b.type === "codeblock"}
+                <br> 
+                {#each b.content as c}
+                    <p class="codeblock">{c}</p>
+                {/each}
             {/if}
         {/each}
     </div>

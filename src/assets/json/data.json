@@ -3,11 +3,7 @@
         "id": 0,
         "title": "Cold metal",
         "blocks": [
-            {"type": "span", "content": "As the machine is plugged to an AC"},
-            {"type": "span", "content": "there is always a conversion to a DC"},
-            {"type": "span", "content": "on rail "},
-            {"type": "bold", "content": "+5VSB"},
-            {"type": "span", "content": ", this standby current is used keep some parts semi awake just so they can start properly at any moment the user want to turn the machine on."}
+            {"type": "p", "content": "As the machine is plugged to an AC there is always a conversion to a DC on rail **+5VSB** , this standby current is used keep some parts semi awake just so they can start properly at any moment the user want to turn the machine on."}
         ] 
     },
     
@@ -15,9 +11,9 @@
         "id": 1,
         "title": "Cold metal",
         "blocks": [
-            { "type": "span", "content": "the current powers some small chips :" },
+            { "type": "p", "content": "the current powers some small chips :" },
             { "type": "list", "content": [
-                    "the motherboard power management controller (<b class='text-red-400'>EC</b>) (a tiny micro-controller always running)",
+                    "the motherboard power management controller (**EC**) (a tiny micro-controller always running)",
                     "BIOS/UEFI flash chip",
                     "powered but idle (sleepy)",
                     "USB ports",
@@ -30,10 +26,8 @@
         "id": 2,
         "title": "Power-on Sequence",
         "blocks": [
-            {"type": "span", "content": "As the machine is plugged to an AC, there is always a conversion to a DC on rail "},
-            { "type": "bold", "content": "+5VSB "},
-            { "type": "span", "content": ", this standby current is used to keep some parts semi awake just so they can start properly at any moment the user want to turn the machine on."},
-            { "type": "newline", "content": "the current powers some small chips :" },
+            {"type": "p", "content": "As the machine is plugged to an AC, there is always a conversion to a DC on rail **+5VSB** , this standby current is used to keep some parts semi awake just so they can start properly at any moment the user want to turn the machine on."},
+            { "type": "p", "content": "<br/>The current powers some small chips :" },
             { "type": "list", "content": [
                     "the motherboard power management controller (EC) (a tiny micro-controller always running)",
                     "BIOS/UEFI flash chip",
@@ -47,16 +41,14 @@
         "id": 3,
         "title": "Power-on Sequence",
         "blocks": [
-            {"type": "span", "content": "the start button is a switch that is connected to the EC and since it has been clicked the motherboard power management controller or the EC catch up this press and sends a digital signal "},
-            {"type": "code", "content": "PS_ON#"},
-            {"type": "span", "content": " to the PSU (power supply unit)"},
-            { "type": "newline", "content": "the PSU begins to generate full rails :" },
+            {"type": "p", "content": "the start button is a switch that is connected to the EC and since it has been clicked the motherboard power management controller or the EC catch up this press and sends a digital signal `PS_ON#` to the PSU (power supply unit)"},
+            { "type": "p", "content": "<br/>the PSU begins to generate full rails :" },
             { "type": "list", "content": [
-                "<span class='code'>+12V</span> : fans , drivers , VRMs for CPU/GPU",
-                "<span class='code'>+5V</span> : logic circuits , RAM modules, USB",
-                "<span class='code'>+3.3V</span> : motherboard chipset , PCIe , strage logic"
+                "`+12V` : fans , drivers , VRMs for CPU/GPU",
+                "`+5V` : logic circuits , RAM modules, USB",
+                "`+3.3V` : motherboard chipset , PCIe , strage logic"
             ]},
-            { "type": "newline", "content": "the Power management ICs and VRMs step down voltages for components" },
+            { "type": "p", "content": "<br/>the Power management ICs and VRMs step down voltages for components: " },
             { "type": "list", "content": [
                 "CPU cores (~1V).",
                 "RAM (~1.2V–1.5V).",
@@ -69,162 +61,115 @@
         "id": 4,
         "title": "Power-on Sequence",
         "blocks": [
-            { "type": "span", "content": "Once power is good, the CPU is released from reset, which is the state it stays in until the power is stable enough to start execution." },
-            { "type": "newline", "content": "As a first thing to do it always executes a predefined address the reset vector; which is mapped to the "}, 
-            { "type": "bold", "content" : "BIOS/UEFI"},
-            { "type": "span", "content": " firmware stored in the flash chip." }
+            { "type": "p", "content": "Once power is good, the CPU is released from reset, which is the state it stays in until the power is stable enough to start execution." },
+            { "type": "p", "content": "<br/>As a first thing to do it always executes a predefined address the reset vector; which is mapped to the **BIOS/UEFI** firmware stored in the flash chip."}
         ]
     },
     {
         "id": 5,
         "title": "BIOS/UEFI",
         "blocks": [
-            { "type": "span", "content": "The CPU immediately starts in a 16-bit real mode and tries to fetch the first instruction from a hard-coded address we call the reset vector"},
-            { "type": "code", "content": "(0xFFFFFFF0)"},
-            { "type": "newline", "content": "This address doesn’t point to RAM, instead it is mapped to the "},
-            { "type": "bold", "content" : "SPI flash chip"},
-            { "type": "span", "content": " on the motherboard. At that location there is only a tiny piece of code (a jump stub) whose job is to redirect execution into the main body of the firmware stored in flash (UEFI or legacy BIOS)." }
+            { "type": "p", "content": "The CPU immediately starts in a 16-bit real mode and tries to fetch the first instruction from a hard-coded address we call the **reset vector** `(0xFFFFFFF0)` "},
+            { "type": "p", "content": "<br/>This address doesn’t point to RAM, instead it is mapped to the **SPI flash chip** on the motherboard. At that location there is only a tiny piece of code (a jump stub) whose job is to redirect execution into the main body of the firmware stored in flash (UEFI or legacy BIOS)."}
         ]
     },
     {
         "id": 6,
         "title": "BIOS/UEFI",
         "blocks": [
-            { "type": "span", "content": "Here the first phase of the execution starts;"},
-            { "type": "bold", "content": "the SEC phase." },
-            { "type": "newline", "content": ""},
-            { "type": "bold", "content": "SEC "},
-            { "type": "span", "content": " immediately switches the CPU into protected mode (32-bit) because modern firmware are written in higher modes. At this point the DRAM controller is still offline, so the SEC reconfigures the CPU’s cache into “Cache-as-RAM” (CAR) mode. In "},
-            { "type": "bold", "content" : "CAR mode"},
-            { "type": "span", "content": " the CPU cache acts as a small temporary RAM area (non-evictable) so that early initialization can run." },
-            { "type": "newline", "content": "At this moment only the CPU and chipset basics are running. The firmware may also unblock certain chipset regions so that DRAM can be probed." },
-            { "type": "newline", "content": "(They were blocked for security + stability measures: it prevents the CPU from poking at memory controllers or uninitialized DRAM space too early.)" }
+            { "type": "p", "content": "Here the first phase of the execution starts; **the SEC phase.**"},
+            { "type": "p", "content": "**SEC** immediately switches the CPU into protected mode (32-bit) because modern firmware are written in higher modes. At this point the DRAM controller is still offline, so the SEC reconfigures the CPU’s cache into “Cache-as-RAM” (CAR) mode. In **CAR mode** the CPU cache acts as a small temporary RAM area (non-evictable) so that early initialization can run."},
+            { "type": "p", "content": "<br/>At this moment only the CPU and chipset basics are running. The firmware may also unblock certain chipset regions so that DRAM can be probed." },
+            { "type": "p", "content": "<br/>(They were blocked for security + stability measures: it prevents the CPU from poking at memory controllers or uninitialized DRAM space too early.)" }
         ]
     },
     {
         "id": 7,
         "title": "BIOS/UEFI",
         "blocks": [
-            { "type": "span", "content": "The second phase starts; " },
-            { "type": "bold", "content": "PEI (Pre-EFI Initialization) Phase." },
-            { "type": "newline", "content": "Once SEC has switched to CAR, the PEI modules take over. Their first job is to initialize the DRAM controller and discover the system memory configuration. A PEI module (PEIM) for main memory will set up the memory controller so that full DRAM is usable. Once DRAM is online, PEI winds down Cache-as-RAM and uses the new DRAM as system memory." },
-            { "type": "newline", "content": "As soon as DRAM is available, PEI allocates a Hand-Off Block list "},
-            { "type": "bold", "content": "(HOBs)"},
-            { "type": "span", "content": " in memory. These describe system state (memory layout, CPU state, firmware volumes, firmware device resources, etc.) that the next phase (DXE) will need." },
-            { "type": "newline", "content": "PEI also performs basic chipset and platform initialization. PEI modules configure the CPU (microcode, caches), chipset bridges, PCI root complex, and other core devices (e.g. timers, low-level I/O). In short, PEI brings up enough hardware so that DXE can enumerate buses and devices." }
+            { "type": "p", "content": "The second phase starts; **PEI (Pre-EFI Initialization) Phase.**" },
+            { "type": "p", "content": "<br/>Once SEC has switched to CAR, the PEI modules take over. Their first job is to initialize the DRAM controller and discover the system memory configuration. A PEI module (PEIM) for main memory will set up the memory controller so that full DRAM is usable. Once DRAM is online, PEI winds down Cache-as-RAM and uses the new DRAM as system memory." },
+            { "type": "p", "content": "<br/>As soon as DRAM is available, PEI allocates a Hand-Off Block list **(HOBs)** in memory. These describe system state (memory layout, CPU state, firmware volumes, firmware device resources, etc.) that the next phase (DXE) will need."},
+            { "type": "p", "content": "<br/>PEI also performs basic chipset and platform initialization. PEI modules configure the CPU (microcode, caches), chipset bridges, PCI root complex, and other core devices (e.g. timers, low-level I/O). In short, PEI brings up enough hardware so that DXE can enumerate buses and devices." }
         ]
     },
     {
         "id": 8,
         "title": "BIOS/UEFI",
         "blocks": [
-            { "type": "span", "content": "The third phase starts; " },
-            { "type": "bold", "content": "DXE (Driver eXecution Environment) Phase." },
-            { "type": "newline", "content": "When PEI finishes initializing memory and devices, it locates the DXE Foundation (DXE Core) via a handoff PPI and passes the HOB list to it. At this point DXE begins executing in 64-bit long mode. The HOB list in memory tells DXE what hardware is present and where to find firmware volumes." },
-            { "type": "newline", "content": "The DXE Core (dispatcher) scans the firmware flash volumes for DXE driver modules and executes them in order."},
-            { "type": "newline", "content": "These drivers complete the hardware init begun in PEI; it will enumerate PCI buses, load storage and network controllers, install drivers for disk controllers (SATA, NVMe, SCSI, etc.), network adapters, USB controllers, etc. It also loads file system and partition drivers (crucially a FAT file system driver to read the EFI system partition). It initializes boot device drivers and supporting protocols so the system can load an OS." },
-            { "type": "newline", "content": "In short, by the end of DXE all major hardware needed for boot (memory, disk, PCI, timers, etc.) is up and running." }
+            { "type": "p", "content": "The third phase starts; **DXE (Driver eXecution Environment) Phase.**" },
+            { "type": "p", "content": "<br/>When PEI finishes initializing memory and devices, it locates the DXE Foundation (DXE Core) via a handoff PPI and passes the HOB list to it. At this point DXE begins executing in 64-bit long mode. The HOB list in memory tells DXE what hardware is present and where to find firmware volumes." },
+            { "type": "p", "content": "<br/>The DXE Core (dispatcher) scans the firmware flash volumes for DXE driver modules and executes them in order."},
+            { "type": "p", "content": "<br/>These drivers complete the hardware init begun in PEI; it will enumerate PCI buses, load storage and network controllers, install drivers for disk controllers (SATA, NVMe, SCSI, etc.), network adapters, USB controllers, etc. It also loads file system and partition drivers (crucially a FAT file system driver to read the EFI system partition). It initializes boot device drivers and supporting protocols so the system can load an OS." },
+            { "type": "p", "content": "<br/>In short, by the end of DXE all major hardware needed for boot (memory, disk, PCI, timers, etc.) is up and running." }
         ]
     },
     {
         "id": 9,
         "title": "BIOS/UEFI",
         "blocks": [
-            { "type": "span", "content": "The fourth phase starts: " },
-            { "type": "bold", "content": "BDS (Boot Device Selection) Phase." },
-            { "type": "newline", "content": "Once all DXE drivers have run and Boot Services are ready, the firmware enters the Boot Device Selection stage. Here the built-in UEFI Boot Manager uses the data in non-volatile variables to pick and launch an OS loader."},
-            { "type": "newline", "content": "The Boot Manager reads the global BootOrder NVRAM variable, which lists a sequence of boot options ("},
-            { "type": "code", "content": "Boot####"},
-            { "type": "span", "content": " entries). Each "},
-            { "type": "code", "content": "Boot####"},
-            { "type": "span", "content": " variable (also in NVRAM/flash) contains a description, a device path (disk and partition), and a file path to an "},
-            { "type": "bold", "content": "EFI executable." },
-            { "type": "newline", "content": "When the firmware reaches the Boot Device Selection (BDS) stage, it looks at every disk and checks its partition table ("},
-            { "type": "bold", "content": "GPT"},
-            { "type": "span", "content": "). It tries to find the partition marked as an "},
-            { "type": "bold", "content": "EFI System Partition (ESP)."},
-            { "type": "newline", "content": "Once it finds it, the firmware uses a FAT32 file system driver (which was loaded earlier during the DXE phase) to read the files stored there. This is how the Boot Manager can access bootloaders (like "},
-            { "type": "code", "content": "bootx64.efi)"},
-            { "type": "span", "content": " and other files on the ESP." }
+            { "type": "p", "content": "The fourth phase starts: **BDS (Boot Device Selection) Phase.**" },
+            { "type": "p", "content": "<br/>Once all DXE drivers have run and Boot Services are ready, the firmware enters the Boot Device Selection stage. Here the built-in UEFI Boot Manager uses the data in non-volatile variables to pick and launch an OS loader."},
+            { "type": "p", "content": "<br/>The Boot Manager reads the global BootOrder NVRAM variable, which lists a sequence of boot options (`Boot####` entries). Each `Boot####` variable (also in NVRAM/flash) contains a description, a device path (disk and partition), and a file path to an **EFI executable.** "},
+            { "type": "p", "content": "<br/>When the firmware reaches the Boot Device Selection (BDS) stage, it looks at every disk and checks its partition table (**GPT**). It tries to find the partition marked as an **EFI System Partition (ESP)**. "},
+            { "type": "p", "content": "<br/>Once it finds it, the firmware uses a FAT32 file system driver (which was loaded earlier during the DXE phase) to read the files stored there. This is how the Boot Manager can access bootloaders (like `bootx64.efi` and other files on the ESP."}
         ]
     },
     {
         "id": 10,
         "title": "BIOS/UEFI",
         "blocks": [
-            { "type": "span", "content": "The Boot Manager goes through the list of boot options in BootOrder. For each option, it looks inside the EFI System Partition (ESP) and tries to load the .EFI file specified there."},
-            { "type": "newline", "content": "Behind the scenes, it calls two firmware services:" },
+            { "type": "p", "content": "The Boot Manager goes through the list of boot options in BootOrder. For each option, it looks inside the EFI System Partition (ESP) and tries to load the .EFI file specified there."},
+            { "type": "p", "content": "<br/>Behind the scenes, it calls two firmware services:" },
             { "type": "list", "content": [
-                    "<span class='code'>LoadImage()</span> → loads the <span class='code'>.EFI</span> program (in PE/COFF format) into memory and prepares it.",
-                    "<span class='code'>StartImage()</span> → actually runs that program."
+                    "`LoadImage()` → loads the <span class='code'>.EFI` program (in PE/COFF format) into memory and prepares it.",
+                    "`StartImage()` → actually runs that program."
                 ]},
-            {"type": "newline", "content": "Examples of what it might load:"},
+            {"type": "p", "content": "<br/>Examples of what it might load:"},
             { "type": "list", "content": [
-                    "<span class='code'>\\EFI\\boot\\BOOTX64.EFI</span> (the default fallback)",
-                    "<span class='code'>\\EFI\\Ubuntu\\shimx64.efi</span> (for Secure Boot)",
-                    "<span class='code'>\\EFI\\Grub\\grubx64.efi</span> (GRUB bootloader)"
+                    "`\\EFI\\boot\\BOOTX64.EFI` (the default fallback)",
+                    "`\\EFI\\Ubuntu\\shimx64.efi` (for Secure Boot)",
+                    "`\\EFI\\Grub\\grubx64.efi` (GRUB bootloader)"
                 ] },
-            { "type": "newline", "content": "If there are multiple boot options, the firmware usually shows a Boot Manager menu so the user can pick." }
+            { "type": "p", "content": "<br/>If there are multiple boot options, the firmware usually shows a Boot Manager menu so the user can pick." }
         ]
     },
     {
         "id": 11,
         "title": "BootLoader",
         "blocks": [
-            { "type": "span", "content": "when the bootloader is executed it only runs a tiny piece of itself (" },
-            { "type": "bold", "content": ".efi binary files" },
-            { "type": "span", "content": "). It acts as the entry point of the and it's main job is to find the real files and configurations files of the boot loader which in general is GRUB" },
-            { "type": "newline", "content": "" },
-            { "type": "span", "content": "that " },
-            { "type": "bold", "content": "EFI application" },
-            { "type": "span", "content": " brings with it it's own small drivers which we call modules (like " },
-            { "type": "code", "content": "part_gpt" },
-            { "type": "span", "content": ", " },
-            { "type": "code", "content": "fat" },
-            { "type": "span", "content": ", " },
-            { "type": "code", "content": "ext4" },
-            { "type": "span", "content": ", " },
-            { "type": "code", "content": "gzio" },
-            { "type": "span", "content": " ...etc), for being able to read from the disk and from the filesystem itself. and for that it uses " },
-            { "type": "code", "content": "insmod <module>" },
-            { "type": "span", "content": " to load them. Modules live either embedded in the EFI binary or on disk under GRUB’s folder and are loaded into RAM." }
+            { "type": "p", "content": "when the bootloader is executed it only runs a tiny piece of itself (**.efi binary files**). It acts as the entry point of the and it's main job is to find the real files and configurations files of the boot loader which in general is GRUB" },
+            { "type": "p", "content": "<br/>that **EFI application** brings with it it's own small drivers which we call modules (like `part_gpt`, `fat`, `ext4`, `gzio` ...etc), for being able to read from the disk and from the filesystem itself. and for that it uses `insmod <module>` to load them. Modules live either embedded in the EFI binary or on disk under GRUB’s folder and are loaded into RAM." }
         ]
     },
     {
         "id": 12,
         "title": "BootLoader",
         "blocks": [
-            { "type": "span", "content": "after loading some modules, GRUB sets up a minimal console to print menu and read keyboard inputs" },
-            { "type": "newline", "content": "so following some tiny script inside the " },
-            { "type": "code", "content": ".efi" },
-            { "type": "span", "content": " binary file the program finds the location of the configurations files, generally using the variable " },
-            { "type": "code", "content": "prefix" },
-            { "type": "span", "content": " by giving it a quick path name of where the target is and using a " },
-            { "type": "code", "content": "search" },
-            { "type": "span", "content": " command which search by the UUID" },
+            { "type": "p", "content": "after loading some modules, GRUB sets up a minimal console to print menu and read keyboard inputs" },
+            { "type": "p", "content": "<br/>so following some tiny script inside the `.efi` binary file the program finds the location of the configurations files, generally using the variable `prefix` by giving it a quick path name of where the target is and using a `search` command which search by the UUID" },
             { "type": "list", "content": [
-                "<span class='code'>set prefix=(hdX,gptY)/boot/grub</span>",
-                "<span class='code'>search --fs-uuid --set=root <UUID></span>"
+                "`set prefix=(hdX,gptY)/boot/grub`",
+                "`search --fs-uuid --set=root <UUID>`"
             ] },
-            { "type": "newline", "content": "after that Grub loads the " },
-            { "type": "code", "content": "normal" },
-            { "type": "span", "content": " modules that would let him read the config file " },
-            { "type": "code", "content": "grub.cfg" }
+            { "type": "p", "content": "<br/>after that Grub loads the `normal` modules that would let him read the config file `grub.cfg`" },
+            { "type": "code", "content": "" },
+            { "type": "span", "content": "  " },
+            { "type": "code", "content": "" }
         ]
     },
     {
         "id": 13,
         "title": "BootLoader",
         "blocks": [
-            { "type": "code", "content": "grub.cfg" },
-            { "type": "span", "content": " is a script-like file composed of many commands. that Grub follows to successfully load the kernel and let him know how to act with the user inputs" },
-            { "type": "newline", "content": "a typical grub configuration may contain :" },
+            { "type": "p", "content": "`grub.cfg` is a script-like file composed of many commands. that Grub follows to successfully load the kernel and let him know how to act with the user inputs" },
+            { "type": "p", "content": "<br/>a typical grub configuration may contain :" },
             { "type": "list", "content": [
-                "<span class='code'>insmod</span> command to load modules",
-                "a <span class='code'>set</span> (gives the probable disk name of where the root file system is )",
-                "a <span class='code'>search</span> (same as the <span class='code'>set</span> command but uses UUID)",
-                "a <span class='code'>linux</span> command which tells grub where is the kernel or what kernel to load if there was many (like <span class='code'>/boot/vmlinuz</span>) and configures the kernel variables like <span class='code'>ro</span> and <span class='code'>root</span>",
-                "<span class='code'>initrd</span> that tells GRUB which initial RAM filesystem (initramfs) to load into RAM."
+                "`insmod` command to load modules",
+                "a `set` (gives the probable disk name of where the root file system is )",
+                "a `search` (same as the `set` command but uses UUID)",
+                "a `linux` command which tells grub where is the kernel or what kernel to load if there was many (like `/boot/vmlinuz`) and configures the kernel variables like `ro` and `root`",
+                "`initrd` that tells GRUB which initial RAM filesystem (initramfs) to load into RAM."
             ] }
         ]
     },
@@ -232,11 +177,8 @@
         "id": 14    ,
         "title": "BootLoader",
         "blocks": [
-            { "type": "span", "content": "so GRUB reads the kernel file from disk using its filesystem drivers and copies it into free RAM. It reads the initramfs file (a big compressed archive) that acts a temporary root filesystem or you may say a temporary toolbox that helps the kernel in the initial phases." },
-            { "type": "newline", "content": "" },
-            { "type": "span", "content": "GRUB also assembles the kernel command line (combining what’s in " },
-            { "type": "code", "content": "grub.cfg" },
-            { "type": "span", "content": " and any distro defaults)" }
+            { "type": "p", "content": "so GRUB reads the kernel file from disk using its filesystem drivers and copies it into free RAM. It reads the initramfs file (a big compressed archive) that acts a temporary root filesystem or you may say a temporary toolbox that helps the kernel in the initial phases." },
+            { "type": "p", "content": "<br/>GRUB also assembles the kernel command line (combining what’s in `grub.cfg` and any distro defaults)" }
         ]
     },
 
@@ -244,7 +186,7 @@
         "id": 15,
         "title": "BootLoader",
         "blocks": [
-            { "type": "span", "content": "Before giving control to the kernel, GRUB sets up the CPU registers (architecture-specific) with:" },
+            { "type": "p", "content": "Before giving control to the kernel, GRUB sets up the CPU registers (architecture-specific) with:" },
             {
                 "type": "list",
                 "content": [
@@ -254,9 +196,7 @@
                     "(on EFI systems) some info about the firmware or EFI memory map if needed"
                 ]
             },
-            { "type": "newline", "content": "at this point GRUB calls "},
-            { "type": "code", "content": "ExitBootServices()"},
-            { "type": "span", "content": " which tells UEFI to end/stop its services, then it performs a CPU jump to the kernel entry address — from now on the kernel takes the lead."}
+            { "type": "p", "content": "<br/>at this point GRUB calls `ExitBootServices()` which tells UEFI to end/stop its services, then it performs a CPU jump to the kernel entry address — from now on the kernel takes the lead."}
         ]
     },
 
@@ -265,46 +205,21 @@
         "id": 18,
         "title": "Kernel",
         "blocks": [
-            { "type": "span", "content": "the CPU starts executing the kernel’s setup code. On x86 this begins in the " },
-            { "type": "code", "content": "arch/x86/boot" },
-            { "type": "span", "content": " code (e.g. " },
-            { "type": "code", "content": "start_of_setup" },
-            { "type": "span", "content": " in real mode, then " },
-            { "type": "code", "content": "head_32.S" },
-            { "type": "span", "content": " or " },
-            { "type": "code", "content": "head_64.S" },
-            { "type": "span", "content": "). If the kernel image is compressed, this stub runs a tiny decompressor." },
-            { "type": "newline", "content": "That code moves the compressed image up in memory, decompresses it (for example using " },
-            { "type": "code", "content": "gzip" },
-            { "type": "span", "content": " or " },
-            { "type": "code", "content": "LZ4" },
-            { "type": "span", "content": "), and then jumps to the newly uncompressed kernel image in its proper location. (The details vary by architecture, but conceptually a small boot stub unpacks the kernel.)" },
-            { "type": "newline", "content": "Once decompression is done, execution lands at the kernel’s entry point (" },
-            { "type": "code", "content": "startup_32" },
-            { "type": "span", "content": " or " },
-            { "type": "code", "content": "startup_64" },
-            { "type": "span", "content": "), and the real C code boot process begins" }
+            { "type": "p", "content": "the CPU starts executing the kernel’s setup code. On x86 this begins in the `arch/x86/boot` code (e.g. `start_of_setup` in real mode, then `head_32.S` or `head_64.S`). If the kernel image is compressed, this stub runs a tiny decompressor." },
+            { "type": "p", "content": "<br/>That code moves the compressed image up in memory, decompresses it (for example using `gzip` or `LZ4`) , and then jumps to the newly uncompressed kernel image in its proper location. (The details vary by architecture, but conceptually a small boot stub unpacks the kernel.)" },
+            { "type": "p", "content": "<br/>Once decompression is done, execution lands at the kernel’s entry point (`startup_32` or `startup_64`), and the real C code boot process begins"}
         ]
     },
     {
         "id": 19,
         "title": "Kernel",
         "blocks": [
-            { "type": "span", "content": "After that, the kernel performs basic low-level setup. On x86_64, this happens in " },
-            { "type": "code", "content": "head_64.S" },
-            { "type": "span", "content": " and its companion C function " },
-            { "type": "code", "content": "x86_64_start_kernel()" },
-            { "type": "span", "content": "." },
-            { "type": "newline", "content": "The very first steps include setting up initial page tables and CPU descriptors (" },
-            { "type": "code", "content": "GDT/IDT" },
-            { "type": "span", "content": ") for the kernel’s address space. Early page table entries are created so that the kernel’s code and data (linked at high virtual addresses) become accessible. The kernel also detects the system memory map (on BIOS it calls " },
-            { "type": "code", "content": "INT 15h/E820" },
-            { "type": "span", "content": " BIOS calls, on UEFI it reads the firmware’s memory map)." },
-            { "type": "newline", "content": "" },
+            { "type": "p", "content": "After that, the kernel performs basic low-level setup. On x86_64, this happens in `head_64.S` and its companion C function `x86_64_start_kernel()` " },
+            { "type": "p", "content": "<br/>The very first steps include setting up initial page tables and CPU descriptors (`GDT/IDT` ) for the kernel’s address space. Early page table entries are created so that the kernel’s code and data (linked at high virtual addresses) become accessible. The kernel also detects the system memory map (on BIOS it calls `INT 15h/E820` BIOS calls, on UEFI it reads the firmware’s memory map).<br/> <br/>" },
             {
                 "type": "list",
                 "content": [
-                "<b class='text-red-400'>memblock allocator</b> to reserve critical regions (like where the kernel lives, initramfs location, etc.).",
+                "**memblock allocator** to reserve critical regions (like where the kernel lives, initramfs location, etc.).",
                 "It sets up memory zones (DMA, normal, highmem) and initializes the page allocator and slab allocators (SLAB/SLUB) for dynamic memory allocation."
                 ]
             }
@@ -314,10 +229,7 @@
         "id": 20,
         "title": "Kernel",
         "blocks": [
-            { "type": "span", "content": "The C-level " },
-            { "type": "code", "content": "start_kernel()" },
-            { "type": "span", "content": " runs and does the heavy lifting in order:" },
-            { "type": "newline", "content": "" },
+            { "type": "p", "content": "The C-level `start_kernel()` runs and does the heavy lifting in order:" },
             {
                 "type": "list",
                 "content": [
@@ -327,7 +239,11 @@
                 "set up RCU, interrupts, timers",
                 "initialize device bus code (PCI, platform buses) so devices can be discovered later."
                 ]
-            }
+            },
+            { "type": "codeblock", "content": [
+                "somthing here",
+                "anotherthing here"
+            ]}
         ]
     }
 
