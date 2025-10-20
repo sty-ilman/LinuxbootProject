@@ -48,7 +48,7 @@
             Icon: SquareChartGantt,
             position: "col-span-2",
             color: "text-kernel",
-            startingPoint: 3
+            startingPoint: 16
         },
         {
             title: "Init",
@@ -56,7 +56,7 @@
             Icon: FlameKindling,
             position: "col-span-2",
             color: "text-init",
-            startingPoint: 3
+            startingPoint: 23
         }
     ]
 

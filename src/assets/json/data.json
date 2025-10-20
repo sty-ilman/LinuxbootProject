@@ -202,7 +202,7 @@
 
 
     {
-        "id": 18,
+        "id": 16,
         "title": "Kernel",
         "blocks": [
             { "type": "p", "content": "the CPU starts executing the kernel’s setup code. On x86 this begins in the `arch/x86/boot` code (e.g. `start_of_setup` in real mode, then `head_32.S` or `head_64.S`). If the kernel image is compressed, this stub runs a tiny decompressor." },
@@ -211,7 +211,7 @@
         ]
     },
     {
-        "id": 19,
+        "id": 17,
         "title": "Kernel",
         "blocks": [
             { "type": "p", "content": "After that, the kernel performs basic low-level setup. On x86_64, this happens in `head_64.S` and its companion C function `x86_64_start_kernel()` " },
@@ -226,7 +226,7 @@
         ]
     },
     {
-        "id": 20,
+        "id": 18,
         "title": "Kernel",
         "blocks": [
             { "type": "p", "content": "The C-level `start_kernel()` runs and does the heavy lifting in order:" },
@@ -241,13 +241,68 @@
                 ]
             },
             { "type": "codeblock", "content": [
-                "somthing here",
-                "anotherthing here"
-            ]}
+                "Freeing unused kernel memory: 2408K",
+                "Write protecting the kernel read-only data: 20480k",
+                "Freeing unused kernel memory: 2008K"
+            ]},
+            { "type": "p", "content": "<br/>**These mean:** kernel frees temporary memory used during boot and protects its read-only data. (Later kernels also log `Run /init as init process` when handing to init.)"}
+        ]
+    },
+    {
+        "id": 19,
+        "title": "Kernel",
+        "blocks": [
+            { "type": "p", "content": "Early in `start_kernel()`, the kernel parses the boot command line provided by GRUB. Boot parameters like `root=`, `ro / rw`, `quiet`, ...etc, are parsed by core kernel code. Unrecognized parameters  are passed to the first user-space process (init) as arguments or environment variables . "},
+            { "type": "p", "content": "<br/>The kernel automatically mounts the initramfs (the one that grub loaded with it) as a temporary root filesystem (using a `tmpfs/ramfs)` . It then extracts the archive into that in-memory root ( `rootfs` )."},
+            { "type": "p", "content": "<br/>Immediately after extracting `initramfs.cpio` , the kernel checks for an `/init` program inside it . If `/init` exists, the kernel makes it the first user-space process (PID 1) by forking and executing it."},
+            { "type": "p", "content": "<br/>This initial `/init` is typically a shell script or a small init program (in systemd-based systems it’s often a minimal init that eventually runs systemd). This initramfs `/init` runs as root and is responsible for loading any required kernel modules, discovering disks, and preparing the real root filesystem."}
+        ]
+    },
+    {
+        "id": 20,
+        "title": "Kernel",
+        "blocks": [
+            {"type": "p", "content": "Once the initramfs `/init` (PID 1) has done its setup, it must switch the system to use the “real” root filesystem. The real root device was specified on the command line (e.g. `root=/dev/sda2` ), /init will mount that device (often under a temporary mount point like `/newroot` ). "},
+            {"type": "p", "content": "<br/>after this it will `cd` into it, and use `switch_root` or an equivalent  example:  `exec switch_root /newroot /sbin/init` which replaces the running initramfs process with the real root’s `init` . After switch, the kernel (or the new process) runs `/sbin/init` from the real root. On modern distros `/sbin/init` is `systemd`."},
+            {"type": "p", "content": "<br/>**note** : If no initramfs is used, the kernel itself directly tries to mount the root filesystem during boot. It uses the `root=` parameter and the boot device information passed by GRUB. In that case, after doing early setup and resolving root device, the kernel’s `mount_root()` code mounts the specified root (, and then the kernel forks and execs `/sbin/init` from that root."}
+        ]
+    },
+    {
+        "id": 21,
+        "title": "Kernel",
+        "blocks": [
+            { "type": "p", "content": "While all this is happening, the kernel is also probing hardware. Built-in (statically compiled) drivers and bus code (like `PCI`, `USB`, `SATA`) scan the system during boot. For each device found, the kernel creates a device object and populates `sysfs` entries."},
+            { "type": "p", "content": "<br/>It then emits a `uevent` for that device. In user-space, the `udev` daemon listens for these `uevents` over a `netlink` socket and reacts to them. Typically, `udev` will read the device’s `modalias` (an identifier string) and automatically run `modprobe` to load the matching driver module for any device not already handled"}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Kernel",
+        "blocks": [
+            { "type": "p", "content": "After the real root filesystem is in place and device nodes exist, the kernel proceeds to start the first user-space process which is `/sbin/init` (systemd)"}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Init",
+        "blocks": [
+            { "type": "p", "contetn": ""}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Init",
+        "blocks": [
+            { "type": "p", "contetn": ""}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Init",
+        "blocks": [
+            { "type": "p", "contetn": ""}
         ]
     }
-
-
 
 
 ]

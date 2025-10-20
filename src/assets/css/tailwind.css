@@ -153,6 +153,6 @@
         @apply bg-codeblock rounded-sm text-red-400 text-sm px-1
     }
     .codeblock{
-        @apply bg-codeblock rounded-sm text-codeText text-sm p-1
+        @apply bg-codeblock rounded-sm text-codeText text-sm p-1.5
     }
 }

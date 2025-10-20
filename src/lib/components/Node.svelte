@@ -14,7 +14,7 @@
 </script>
 
 
-<div  class={`relative cursor-pointer transition-all duration-500 w-full h-6/8
+<div  class={`relative transition-all duration-500 w-full h-6/8
                 flex justify-center items-center overflow-hidden
                 rounded-2xl ${color} border-2 px-4
                 animate-wgrow
@@ -43,9 +43,11 @@
                 </ul>
             {:else if b.type === "codeblock"}
                 <br> 
-                {#each b.content as c}
-                    <p class="codeblock">{c}</p>
-                {/each}
+                <p class="codeblock">
+                    {#each b.content as c}
+                        {c} <br/>
+                    {/each}
+                </p>
             {/if}
         {/each}
     </div>
