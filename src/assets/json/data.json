@@ -286,21 +286,87 @@
         "id": 23,
         "title": "Init",
         "blocks": [
-            { "type": "p", "contetn": ""}
+            { "type": "p", "content": "The main object that systemd works with are known as units. Systemd doesn't just stop and start services, it can mount file-systems, monitor your network sockets, etc and because of that robustness it has different types of units it operates."},
+            { "type": "p", "content": "<br/> The most common units are:"},
+            { "type": "list", "content": [
+                "**Service units** : these are the services we've been starting and stopping, these unit files end in `.service`",
+                "**Mount units** : These mount file-systems, these unit files end in `.mount`",
+                "**Target units** : These group together other units, the files end in `.target`",
+                "**Socket units** : there represent incoming network connection request locations"
+            ]}
         ]
     },
     {
         "id": 23,
         "title": "Init",
         "blocks": [
-            { "type": "p", "contetn": ""}
+            { "type": "p", "content": "the kernel just launched the init process which is systemd in modern machines, so as the first action of systemd , it it immediately loads unit files from several directories."},
+            { "type": "p", "content": "<br/>**Generators** which are small programs run by systemd converts dynamic data like `/etc/fstab`, kernel command-line, container configs, or EFI boot data) into unit files in `/run/systemd/system`. which makes them available to the dependency graph before activation begins."},
+            { "type": "p", "content": "<br/>inside each unit we would find keywords that describe their relationships with other units (dependencies , ordering ..etc) such as `Requires=`, `Wants=`, `After=`, `Before=`, `Conflicts=`, `Requisite=`."},
+            { "type": "p", "content": "<br/>Systemd reads all unit files and constructs a directed dependency graph."}
         ]
     },
     {
         "id": 23,
         "title": "Init",
         "blocks": [
-            { "type": "p", "contetn": ""}
+            { "type": "p", "content": "systemd tries to start many things in parallel where possible. However some services are logically first because other units depend on them:"},
+            { "type": "list", "content": [
+                "`systemd-journald.service` (journaling/logging): Captures kernel messages and early user-space messages. Brought up very early so everything gets logged.",
+                "`systemd-udevd.service` / `systemd-udev-trigger` (device manager) : `udevd` receives kernel device events and creates `/dev` nodes.",
+                "`systemd-tmpfiles-setup.service`: Creates necessary directories under `/run`, `/var`, `/tmp` with correct modes.",
+                "`systemd-random-seed.service`, `systemd-sysusers.service`: Load saved entropy and create system users/groups described by packages."
+            ]},
+            { "type": "p", "content": "<br/>These early units are started to create a usable runtime environment for the rest of the boot."},
+            { "type": "p", "content": "<br/>**Note**: `udev` often runs with `DefaultDependencies=no` so it can start _before_ the main `sysinit` synchronization — that ensures devices are available early."}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Init",
+        "blocks": [
+            { "type": "p", "content": "With `sysinit.target`, systemd performs essential low-level setup before most services run. Key steps include:"},
+            { "type": "list", "content": [
+                "**Mount local filesystems and swap**: `systemd-fsck` and `fstab` generators mount the root and other local partitions ( l`ocal-fs.target` ) and enable swap ( `swap.target` ) . Any required encrypted volumes are unlocked under `cryptsetup.target`<br/><br/>",
+                "**Populate /dev and process device events**: `systemd-udevd` and its sockets start very early (recall `DefaultDependencies=no` ) so that all hardware devices appear under `/dev` and trigger any necessary rules .<br/><br/>",
+                "**Create runtime directories**: `systemd-tmpfiles-setup.service` reads `tmpfiles` configuration and (re)creates directories under `/run` , `/tmp` , `/var` , etc., ensuring permissions and files are correct  .<br/><br/>",
+                "**Initialize random seed and users**: Services like `systemd-random-seed` and `systemd-sysusers` load any saved entropy and add system users/groups as needed.<br/><br/>",
+                "**Start journaling**: `systemd-journald` is up to capture early log messages (kernel and init messages) into binary journal files. <br/><br/>"
+            ]},
+            { "type": "p", "content": "<br/>Once these tasks finish, `sysinit.target` is reached, meaning core initialization is done. At this point all local disks are mounted, device nodes are ready, temporary directories exist, and logging is active."}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Init",
+        "blocks": [
+            { "type": "p", "content": "`basic.target`: This target waits for service socket, timer, and path units to be activated. For example, `timers.target` triggers any scheduled job units, `paths.target` activates file-path watchers, and `sockets.target` ensures all socket-activated services (like D-Bus or SSH sockets) are listening. `basic.target` is simply a synchronization point; once it’s reached, all these foundational activation points are in place."}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Init",
+        "blocks": [
+            { "type": "p", "content": "`multi-user.target`: Often corresponding to the old `runlevel 3` (non-graphical multi-user), this target pulls in the remaining system services."},
+            { "type": "p", "content": "<br/>It includes **networking services**, **printing**, **login prompts on TTYs** (`getty@.service` units spawn login prompts on virtual consoles (`tty1`..`tty6`), **cron**, **databases** and other background daemons. Any unit that is needed in a normal multi-user (non-GUI) boot is typically` WantedBy=multi-user.target`"},
+            { "type": "p", "content": "<br/>In other words, after `multi-user.target` is active, the system is fully functional in text mode with multiple users able to log in on consoles or via the network."}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Init",
+        "blocks": [
+            { "type": "p", "content": "If the default target is graphical (as on a desktop), systemd then proceeds to `graphical.target`."},
+            { "type": "p", "content": "<br/>This special target is a superset of `multi-user.target` that also requires a display manager. By convention, distributions create a generic `display-manager.service` unit which is symlinked to the actual DM (for example, `gdm.service` for GNOME, or `sddm.service` for KDE) . When `graphical.target` is reached, systemd starts this display-manager service. "},
+            { "type": "p", "content": "<br/>The display manager then initializes the graphical stack: it starts the **X.Org** server or a **Wayland** compositor and loads the greeter program. Once that is up, the graphical login screen appears"}
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Init",
+        "blocks": [
+            { "type": "p", "content": "Once `graphical.target` is active and the login screen is displayed, systemd considers the boot sequence complete."},
+            { "type": "p", "content": "<br/>On additional thing is that for some advanced handling, systemd provides a `boot-complete.target` (since version 240) as a synchronization point for any services that should only run after a successful boot."}
         ]
     }
 
