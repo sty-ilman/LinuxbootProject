@@ -1,15 +1,59 @@
 <script>
+    import { ChevronsUpDown } from '@lucide/svelte';
+    import { BadgeCheck } from '@lucide/svelte';
+    import { onMount } from 'svelte'
     let { data, color, step} = $props()
+
+    let extraInfo = $state(false)
+    let extraInfoContent = $state({title: '', blocks: []})
 
     const parseText = (str) => {
         if (!str) return "";
 
-        str = str.replace(/\*\*(.+?)\*\*/g, "<b class='text-bold'>$1</b>");
+        str = str.replace(/\*\*(.+?)\*\*/g, "<b  class='text-bold cursor-pointer'>$1</b>");
         str = str.replace(/`(.+?)`/g, "<span class='code'>$1</span>");
+        str = str.replace(/\+(.+?)\+/g, "<i class='text-green-400'>$1</i>");
 
         return str;
     }
 
+    const attachListener = () => {
+        let bolds = document.querySelectorAll("b")
+        bolds.forEach(bold => {
+            let moreinfo = document.getElementById('moreinfo')
+            bold.addEventListener('click', ()=>{
+                moreinfo.style.bottom = "1rem"
+                extraInfo = true
+
+                for (let info of data.extra) {
+                    if (info.title === bold.textContent)
+                        extraInfoContent = {...info}
+                }
+            })
+        })
+    }
+
+    const goDown = () => {
+        let moreinfo = document.getElementById('moreinfo')
+        if (extraInfo) {
+            moreinfo.style.bottom = "-37.5%"
+            extraInfo = false
+        }
+        else {
+            moreinfo.style.bottom = "1rem"
+            extraInfo = true
+        }
+    
+    }
+
+    onMount(()=>{
+        attachListener()
+    })
+
+    $effect(()=>{
+        attachListener()
+    })
+    
 
 </script>
 
@@ -52,3 +96,13 @@
         {/each}
     </div>
 {/snippet}
+
+{#if data.extra !== undefined}
+<div id="moreinfo"  class="w-3/10 h-2/5 fixed left-4 -bottom-3/8 transition-all duration-300">
+    <button onclick={goDown}  class={`hover:bg-gray-500 px-3 py-1 absolute left-3/7 -top-4 bg-white rounded-xl text-TextBlack z-1`}> <ChevronsUpDown/> </button>
+    <div  class={`overflow-scroll absolute w-full h-full px-3 py-4 text-white rounded-xl border-2 ${color}`}>
+        <p class="text-2xl font-bold pb-8">{extraInfoContent.title}</p>
+        {@render getContent(extraInfoContent)}
+    </div>
+</div>
+{/if}

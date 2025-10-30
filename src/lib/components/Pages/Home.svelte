@@ -24,7 +24,7 @@
             Icon: CopyCheck,
             position: "",
             color: "text-on",
-            startingPoint: 2
+            startingPoint: 1
         },
         {
             title: "BIOS/UEFI",
@@ -32,7 +32,7 @@
             Icon: Settings,
             position: "",
             color: "text-uefi",
-            startingPoint: 5
+            startingPoint: 3
         },
         {
             title: "BootLoader",
@@ -40,7 +40,7 @@
             Icon: ArrowBigDownDash,
             position: "",
             color: "text-bootloader",
-            startingPoint: 11
+            startingPoint: 9
         },
         {
             title: "Kernel",
@@ -48,7 +48,7 @@
             Icon: SquareChartGantt,
             position: "col-span-2",
             color: "text-kernel",
-            startingPoint: 16
+            startingPoint: 14
         },
         {
             title: "Init",
@@ -56,7 +56,7 @@
             Icon: FlameKindling,
             position: "col-span-2",
             color: "text-init",
-            startingPoint: 23
+            startingPoint: 21
         }
     ]
 

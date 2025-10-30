@@ -29,12 +29,16 @@
 
     
     const incrementNode = () => {
-        if (node < nodesTotal-1)
+        if (node < nodesTotal-1){
             node += 1
+            window.location.href = "#/bootloader/"+node
+        }
     }
     const decrementNode = () => {
-        if (node > 0)
+        if (node > 0) {
             node -= 1
+            window.location.href = "#/bootloader/"+node
+        }
     }
     const blink = () => {
         vanish = !vanish
@@ -48,15 +52,15 @@
     const arr = Array.from({ length: nodesTotal }, (_, i) => i);
 
     const getColorStep = (node) => {
-        if (node > 22)
+        if (node > 20)
             return 5
-        else if (node > 15)
+        else if (node > 13)
             return 4
-        else if (node > 10)
+        else if (node > 8)
             return 3
-        else if (node > 4)
+        else if (node > 2)
             return 2
-        else if (node > 1 )
+        else if (node > 0 )
             return 1
         else return 0
     }
@@ -74,7 +78,7 @@
 
     <div class={` opacity-10 fixed ${bgColors[colorStep]} w-7/8 h-0.25 top-10 flex justify-around items-center z-5`}>
         {#each arr as element (element)}
-            <button onclick={()=>{blink(); updateCurrentNode(element);}} class={`flex justify-center items-center cursor-pointer ${bgColors[colorStep]} rounded-full ${element === node ? "w-6 h-6": "w-4 h-4"} transition-all duration-300`}><Dot/></button>
+            <button onclick={()=>{blink(); updateCurrentNode(element);}} class={`flex justify-center items-center cursor-pointer rounded-full ${element === node ? "w-7 h-7 bg-white" : `w-4 h-4 ${bgColors[colorStep]}`} transition-all duration-300`}><Dot/></button>
         {/each}
 
     </div>
